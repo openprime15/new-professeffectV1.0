@@ -14,7 +14,7 @@
           item-title="state"
           @change="changeCategory"
           label="카테고리"
-          outlined
+          variant="outlined"
         ></v-select>
       </v-col>
     </v-row>
@@ -42,7 +42,7 @@
         <p id="formText" class="font-weight-black text-sm-center">내용</p>
       </v-col>
       <v-col class="d-flex" cols="12" sm="9">
-        <v-text-field label="내용을 입력해주세요" v-model="stateTitle" single-line outlined></v-text-field>
+        <v-text-field label="내용을 입력해주세요" v-model="stateTitle" single-line variant="outlined"></v-text-field>
       </v-col>
     </v-row>
     <!-- 다시 세팅 -->
