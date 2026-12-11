@@ -1,13 +1,13 @@
 <template>
   <v-container>
     <v-card class="d-inline-block mx-auto" id="capture">
-      <v-navigation-drawer :width="width" :value="true" stateless>
+      <v-navigation-drawer :width="width" :model-value="true" permanent>
         <v-img :aspect-ratio="16 / 9" :src="getSelectList.src">
-          <v-row align="end" class="lightbox white--text pa-2 fill-height">
+          <v-row align="end" class="lightbox text-white pa-2 fill-height">
             <v-col>
               <div class="subheading">{{ getTitle }}</div>
-              <div class="body-1">{{ getSelectList.comment }}</div>
-              <div class="body-1">{{ getDate }}</div>
+              <div class="text-body-1">{{ getSelectList.comment }}</div>
+              <div class="text-body-1">{{ getDate }}</div>
             </v-col>
           </v-row>
         </v-img>
@@ -62,7 +62,7 @@
 </template>
 
 <script>
-import firebase from "firebase";
+import { getStorage, ref, uploadString, getDownloadURL } from "firebase/storage";
 import html2canvas from "html2canvas";
 import { mapGetters } from "vuex";
 export default {
@@ -97,11 +97,9 @@ export default {
     },
     onUpload() {
       this.picture = null;
-      const storageRef = firebase
-        .storage()
-        .ref(`${this.imageId}.jpg`)
-        .putString(this.imageData, "data_url");
-      storageRef.on(
+      const storageRef = ref(getStorage(), `${this.imageId}.jpg`);
+      const uploadTask = uploadString(storageRef, this.imageData, "data_url");
+      uploadTask.on(
         `state_changed`,
         snapshot => {
           this.uploadValue =
@@ -112,7 +110,7 @@ export default {
         },
         () => {
           this.uploadValue = 100;
-          storageRef.snapshot.ref.getDownloadURL().then(url => {
+          getDownloadURL(uploadTask.snapshot.ref).then(url => {
             this.picture = url;
           });
         }

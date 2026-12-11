@@ -1,6 +1,6 @@
 <template>
   <v-app>
-    <v-app-bar app color="red accent-1" dark>
+    <v-app-bar color="red-accent-1" theme="dark">
       <div>
         목표달성
         <img src="./img/logo.svg" alt />

@@ -1,13 +1,11 @@
-import Vue from "vue";
+import { createApp } from "vue";
 import App from "./App.vue";
 import router from "./router";
 import store from "./store";
 import vuetify from "./plugins/vuetify";
-import firebase from "firebase";
+import { initializeApp } from "firebase/app";
 
-Vue.config.productionTip = false;
-
-firebase.initializeApp({
+initializeApp({
   apiKey: process.env.VUE_APP_FIREBASE_KEY,
   authDomain: process.env.VUE_APP_FIREBASE_AUTHDOMAIN,
   databaseURL: process.env.VUE_APP_FIREBASE_DATABASEURL,
@@ -18,9 +16,4 @@ firebase.initializeApp({
   measurementId: process.env.VUE_APP_FIREBASE_MEASUREMENT,
 });
 
-new Vue({
-  router,
-  store,
-  vuetify,
-  render: (h) => h(App),
-}).$mount("#app");
+createApp(App).use(store).use(router).use(vuetify).mount("#app");
