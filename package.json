@@ -55,12 +55,12 @@
   ],
   "overrides": {
     "websocket-driver": "0.8.3",
-    "decode-uri-component": "0.5.1",
-    "compression": "1.8.2"
+    "cross-spawn": "7.1.2",
+    "protobufjs": "6.11.6"
   },
   "resolutions": {
     "websocket-driver": "0.8.3",
-    "decode-uri-component": "0.5.1",
-    "compression": "1.8.2"
+    "cross-spawn": "7.1.2",
+    "protobufjs": "6.11.6"
   }
 }
